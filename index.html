@@ -1,0 +1,922 @@
+<html>
+  <head>
+    <title>Jurnal Harian Digital Guru</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+      body { font-family: Arial, sans-serif; margin: 0; background-color: #FFF5F7; font-size: 12px; }
+      
+      /* --- HEADER UTAMA --- */
+      .bagian-atas { 
+        background: linear-gradient(135deg, #FFD1DC, #E1C6E5); 
+        color: #4A3B52; 
+        padding: 15px 30px; 
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center; 
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      }
+      
+      .header-judul-wadah { display: flex; align-items: center; gap: 15px; }
+      .header-ikon { font-size: 32px; color: #4A3B52; }
+      
+      .grup-teks-judul { display: flex; flex-direction: column; }
+      .grup-teks-judul h2 { margin: 0; font-size: 22px; font-weight: bold; letter-spacing: 1px; }
+      .grup-teks-judul p { margin: 3px 0 0 0; font-size: 13.5px; font-weight: bold; color: #5C4B63; }
+      
+      .header-tombol-grup { display: flex; gap: 10px; }
+      .btn-header { padding: 8px 15px; border: none; border-radius: 20px; font-weight: bold; font-size: 11px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+      .btn-header-panduan { background-color: #FFF; color: #6A4C73; border: 1px solid #E1C6E5; }
+      .btn-header-panduan:hover { background-color: #FFF0F5; }
+      .btn-header-export { background-color: #A2E1DB; color: #4A3B52; }
+      .btn-header-export:hover { background-color: #88C9C3; }
+
+      .ruang-kerja { display: flex; padding: 20px; gap: 20px; align-items: flex-start; }
+      
+      /* --- KOLOM KIRI --- */
+      .kolom-kiri { background-color: white; padding: 20px; border-radius: 8px; width: 45%; box-shadow: 0 4px 8px rgba(0,0,0,0.05); max-height: 80vh; overflow-y: auto; }
+      .kolom-kanan { background-color: transparent; width: 55%; max-height: 80vh; overflow-y: auto; padding-right: 5px; }
+      
+      h3 { color: #6A4C73; margin-top: 0; margin-bottom: 20px; font-size: 16px; font-weight: bold; }
+      
+      /* BLOK WARNA TIAP PLOT */
+      .blok-plot { padding: 18px; border-radius: 8px; margin-bottom: 18px; border: 1px solid #eee; }
+      .plot-1 { background-color: #FFF0F5; } 
+      .plot-2 { background-color: #F8F4FF; } 
+      .plot-3 { background-color: #F0F8FF; } 
+      .plot-4 { background-color: #F5FFFA; } 
+      .plot-5 { background-color: #FFFFF0; } 
+      .plot-6 { background-color: #FFF5EE; } 
+      
+      .judul-plot { 
+        font-size: 11px; color: #4A3B52; 
+        background: linear-gradient(135deg, #FFD1DC, #E1C6E5); 
+        padding: 8px 12px; border-radius: 4px; margin-top: -5px; margin-bottom: 15px; 
+        text-transform: uppercase; font-weight: bold; letter-spacing: 0.5px; 
+      }
+      
+      label { font-size: 10px; font-weight: bold; color: #6A4C73; display: block; margin-top: 12px; margin-bottom: 4px; text-transform: uppercase; }
+      input[type="text"], input[type="date"], select, textarea { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ddd; border-radius: 4px; font-family: Arial, sans-serif; font-size: 12px; background-color: #FFF; }
+      input[type="file"] { font-size: 11px; margin-top: 5px; background: none; border: none; padding: 0; }
+      textarea { resize: vertical; }
+      
+      .grup-isian { display: flex; gap: 10px; }
+      .grup-isian div { flex: 1; }
+
+      .wadah-checkbox { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; margin-bottom: 10px; }
+      .item-checkbox { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #4A3B52; border: 1px solid #ddd; padding: 6px; border-radius: 4px; cursor: pointer; background: #FFF; }
+      .item-checkbox:hover { background-color: #FFF5F7; border-color: #E1C6E5; }
+      .item-checkbox input { margin: 0; cursor: pointer; }
+
+      .grup-tambah-siswa { display: flex; gap: 8px; margin-bottom: 5px; }
+      .btn-tambah { background-color: #E2F0CB; color: #557A46; padding: 0 12px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 11px; white-space: nowrap; }
+      
+      .wadah-tag-siswa { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; min-height: 2px; }
+      .tag-siswa { background-color: #FFD1DC; color: #A04A5C; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; display: flex; align-items: center; gap: 5px; }
+      .hapus-tag { cursor: pointer; color: #A04A5C; font-weight: bold; font-size: 13px; }
+      
+      .tombol-simpan { background-color: #E1C6E5; color: #4A3B52; padding: 12px 15px; border: none; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; font-size: 14px; margin-top: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+      .tombol-simpan:hover { background-color: #FFD1DC; }
+
+      /* --- KOLOM KANAN --- */
+      .kotak-pencarian { display: flex; gap: 10px; margin-bottom: 15px; background-color: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+      .kotak-pencarian input { flex: 2; border: 2px solid #E1C6E5; border-radius: 20px; padding: 8px 15px; font-size: 12px; color: #6A4C73; }
+      .kotak-pencarian select { flex: 1; border: 1px solid #ddd; border-radius: 4px; padding: 8px; font-size: 12px; }
+      
+      .wadah-statistik { display: flex; gap: 10px; margin-bottom: 15px; }
+      .kartu-stat { flex: 1; padding: 12px; border-radius: 8px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+      .kartu-stat h2 { margin: 0; font-size: 24px; color: #4A3B52; }
+      .kartu-stat p { margin: 2px 0 0 0; font-size: 10px; font-weight: bold; color: #6A4C73; letter-spacing: 0.5px; }
+
+      .wadah-kartu-jurnal { display: flex; flex-direction: column; gap: 15px; }
+      .kartu-jurnal { background-color: white; border-radius: 8px; padding: 18px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-left: 6px solid #E1C6E5; }
+      
+      .kartu-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; border-bottom: 1px solid #f5f5f5; padding-bottom: 10px;}
+      .judul-materi { margin: 0; font-size: 15px; color: #4A3B52; text-transform: uppercase; font-weight: bold; }
+      .sub-judul { font-size: 11px; color: #888; margin-top: 4px; }
+      
+      .aksi-grup { display: flex; gap: 5px; }
+      .btn-ikon { border: none; border-radius: 4px; padding: 6px 10px; cursor: pointer; font-size: 13px; }
+      .ikon-mata { color: #557A46; background: #E2F0CB; }
+      .ikon-edit { color: #8A6B32; background: #FFE5B4; }
+      .ikon-hapus { color: #A04A5C; background: #FFD1DC; }
+
+      .wadah-badge { margin: 10px 0; display: flex; flex-wrap: wrap; gap: 5px; }
+      .badge { padding: 4px 10px; border-radius: 10px; font-size: 10px; font-weight: bold; }
+      .badge-hijau { background-color: #E2F0CB; color: #557A46; }
+      .badge-merah { background-color: #FFD1DC; color: #A04A5C; }
+      .badge-biru { background-color: #D4E2FF; color: #4A62A0; }
+      .badge-abu { background-color: #F0F0F0; color: #555; }
+
+      .kartu-detail-konten { display: block; }
+      .teks-refleksi { font-size: 12px; color: #4A3B52; margin-top: 10px; line-height: 1.5; border-left: 3px solid #E1C6E5; padding-left: 10px;}
+      
+      .btn-toggle-detail { width: 100%; background: #fdfdfd; border: 1px solid #eee; color: #888; font-size: 11px; font-weight: bold; padding: 6px; margin-top: 10px; cursor: pointer; border-radius: 4px; }
+      .btn-toggle-detail:hover { background: #f5f5f5; }
+
+      /* --- GENERAL MODAL --- */
+      .modal-overlay { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); }
+      .modal-content { background-color: #fff; margin: 2% auto; padding: 30px; border-radius: 8px; width: 65%; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+      .modal-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; }
+      .btn-close { cursor: pointer; font-size: 24px; color: #888; background: none; border: none; }
+      
+      /* --- WILAYAH PREVIEW BOOK ANTIQUA --- */
+      .print-area {
+        font-family: 'Book Antiqua', 'Palatino Linotype', Palatino, serif;
+        color: #000;
+      }
+
+      /* KOP SURAT STRUKTUR DUA LOGO */
+      .kop-surat-wadah { 
+        display: flex; align-items: center; justify-content: space-between; 
+        border-bottom: 4px double #000; padding-bottom: 12px; 
+        margin-bottom: 24px; 
+        gap: 15px; text-align: center;
+      }
+      .kop-logo { width: 75px; height: 75px; object-fit: contain; }
+      
+      .kop-teks { flex: 1; }
+      .kop-teks h4 { margin: 0; font-size: 14px; font-weight: bold; text-transform: uppercase; } 
+      .kop-teks h2 { margin: 4px 0; font-size: 16px; font-weight: bold; text-transform: uppercase; } 
+      .kop-teks h5 { margin: 2px 0; font-size: 12px; font-weight: normal; } 
+      .kop-teks p { margin: 2px 0 0 0; font-size: 8px; font-weight: normal; line-height: 1.4; } 
+
+      .tabel-detail { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px; }
+      .tabel-detail td { padding: 8px 10px; border-bottom: 1px solid #eee; vertical-align: top; }
+      .tabel-detail td:first-child { font-weight: bold; color: #000; width: 25%; font-size: 11px; text-transform: uppercase; }
+      
+      /* GRID STRUKTUR BLOK WARNA ABSENSI */
+      .grid-absen-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 5px; }
+      .box-absen-preview { padding: 8px; border-radius: 4px; font-size: 12px; line-height: 1.4; }
+      .prev-sakit { background-color: #FFF9E6 !important; border: 1px solid #FFEAA7 !important; }
+      .prev-izin { background-color: #E6F2FF !important; border: 1px solid #74B9FF !important; }
+      .prev-alpa { background-color: #FFECEC !important; border: 1px solid #FF7675 !important; }
+      .prev-terlambat { background-color: #F3EAF7 !important; border: 1px solid #A29BFE !important; }
+
+      .modal-footer-btn { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px; }
+      .btn-modal { padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13px; }
+      .btn-modal-print { background-color: #A2E1DB; color: #4A3B52; }
+      .btn-modal-edit { background-color: #FFE5B4; color: #4A3B52; }
+      .btn-modal-close { background-color: #eee; color: #333; }
+
+      .print-footer-ttd { display: none; margin-top: 30px; width: 100%; text-align: right; font-size: 12px; }
+      .ttd-box { display: inline-block; text-align: center; width: 240px; }
+
+      /* DESIGN RUNNING FOOTER RATA KIRI */
+      .print-running-footer {
+        width: 100%; text-align: left; font-size: 11px; font-weight: bold;
+        border-top: 1px solid #000; padding-top: 6px; margin-top: 25px;
+        font-family: 'Book Antiqua', serif; color: #000; display: block;
+      }
+
+      /* --- FOOTER UTAMA (TEBAL) --- */
+      .footer-utama { 
+        text-align: center; padding: 20px; font-size: 12px; color: #4A3B52; 
+        font-weight: bold; margin-top: 20px; line-height: 1.8; 
+        background: linear-gradient(135deg, #FFD1DC, #E1C6E5); border-radius: 15px 15px 0 0; 
+      }
+
+      /* --- ATURAN CETAK (PRINT) --- */
+      @page { size: A4; margin: 2cm; }
+      @media print {
+        body { 
+          background: white; font-size: 12px; 
+          -webkit-print-color-adjust: exact; /* Memaksa warna kotak absen ikut terprint */
+          print-color-adjust: exact; 
+        }
+        body * { visibility: hidden; }
+        #modalJurnal, #modalJurnal * { visibility: visible; }
+        #modalJurnal { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; background: transparent; }
+        .modal-content { width: 100%; margin: 0; padding: 0; max-height: none; overflow: visible; box-shadow: none; border: none; padding-bottom: 40px;}
+        
+        /* Tombol saja yang dihilangkan, header judul tetap ADA */
+        .modal-footer-btn, .btn-close { display: none !important; }
+        .modal-header { display: flex !important; }
+        
+        .print-footer-ttd { display: block; }
+        .print-running-footer { position: fixed; bottom: 0; left: 0; width: 100%; }
+        
+        /* MENGHILANGKAN GARIS BORDER TABEL SAAT DIPRINT */
+        .tabel-detail { border-collapse: collapse; }
+        .tabel-detail td { border-bottom: none !important; border: none !important; color: #000; padding: 4px 6px; }
+        .tabel-detail td:first-child { color: #000; }
+        .kop-surat-wadah { border-bottom: 4px double #000; }
+      }
+    </style>
+  </head>
+  
+  <body onload="inisialisasiAplikasi()">
+    
+    <div class="bagian-atas">
+      <div class="header-judul-wadah">
+        <i class="fa-solid fa-tablet-screen-button header-ikon"></i>
+        <div class="grup-teks-judul">
+          <h2>JURNAL HARIAN DIGITAL GURU</h2>
+          <p>Pencatatan Kegiatan Belajar Digital</p>
+        </div>
+      </div>
+      <div class="header-tombol-grup">
+        <button class="btn-header btn-header-panduan" onclick="bukaPanduan()"><i class="fa-solid fa-circle-question"></i> Panduan Penggunaan</button>
+        <button class="btn-header btn-header-export" onclick="unduhCSV()"><i class="fa-solid fa-file-excel"></i> Export CSV</button>
+      </div>
+    </div>
+
+    <div class="ruang-kerja">
+      
+      <div class="kolom-kiri" id="areaFormulir">
+        <h3 id="judulForm">Buat Jurnal Baru</h3>
+
+        <div class="blok-plot plot-1">
+          <div class="judul-plot">1. Info Sekolah & Kop Surat</div>
+          <label>Kop Atas (Nama Instansi/Dinas)</label>
+          <input type="text" id="inputKopDinas" placeholder="Contoh: PEMERINTAH KOTA METRO / DINAS PENDIDIKAN">
+          <label>Kop Utama (Nama Sekolah)</label>
+          <input type="text" id="inputSekolah" placeholder="Contoh: SD NEGERI 4 METRO UTARA">
+          <label>Nomenklatur (NPSN / NSS / Akreditasi)</label>
+          <input type="text" id="inputNomenklatur" placeholder="Contoh: NPSN: 10807675 | Terakreditasi A">
+          
+          <label>Kop Bawah (Alamat Satuan Pendidikan)</label>
+          <input type="text" id="inputKopAlamat" placeholder="Contoh: Jl. Gotong Royong, Kec. Metro Utara, Kota Metro">
+          <label>Kop Bawah (Kontak / Email Sekolah)</label>
+          <input type="text" id="inputKopKontak" placeholder="Contoh: Telp: (0725) 41234 | Email: sdn4metro@sch.id">
+          
+          <div class="grup-isian" style="margin-top: 10px;">
+            <div>
+              <label>Logo Kiri (Daerah)</label>
+              <input type="file" id="inputFileLogoKiri" accept="image/*" onchange="prosesLogo(this, 'Kiri')">
+              <input type="hidden" id="inputLogoKiriBase64">
+              <div id="previewLogoWadahKiri" style="display:none; margin-top:5px;">
+                <img id="previewLogoKiri" style="max-height:50px; border-radius: 4px; border: 1px solid #ddd; padding: 2px;">
+                <br><button type="button" onclick="hapusLogo('Kiri')" style="font-size:10px; margin-top:5px; cursor:pointer; background: #FFD1DC; border: none; border-radius: 4px; padding: 4px 8px; font-weight: bold; color: #4A3B52;">Hapus</button>
+              </div>
+            </div>
+            <div>
+              <label>Logo Kanan (Sekolah)</label>
+              <input type="file" id="inputFileLogoKanan" accept="image/*" onchange="prosesLogo(this, 'Kanan')">
+              <input type="hidden" id="inputLogoKananBase64">
+              <div id="previewLogoWadahKanan" style="display:none; margin-top:5px;">
+                <img id="previewLogoKanan" style="max-height:50px; border-radius: 4px; border: 1px solid #ddd; padding: 2px;">
+                <br><button type="button" onclick="hapusLogo('Kanan')" style="font-size:10px; margin-top:5px; cursor:pointer; background: #FFD1DC; border: none; border-radius: 4px; padding: 4px 8px; font-weight: bold; color: #4A3B52;">Hapus</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="grup-isian" style="margin-top: 15px;">
+            <div><label>Nama Guru</label><input type="text" id="inputNamaGuru" placeholder="Contoh: Dewi Oktasari, M.Pd."></div>
+            <div><label>NIP</label><input type="text" id="inputNIP" placeholder="Masukkan NIP..."></div>
+          </div>
+          <label>Jenjang</label>
+          <select id="inputJenjang">
+            <option value="" selected>- Pilih di sini -</option>
+            <option value="SD/MI">SD/MI</option>
+            <option value="SMP/MTs">SMP/MTs</option>
+            <option value="SMA/SMK/MA">SMA/SMK/MA</option>
+          </select>
+        </div>
+
+        <div class="blok-plot plot-2">
+          <div class="judul-plot">2. Info Akademik</div>
+          <div class="grup-isian">
+            <div><label>Mata Pelajaran</label><input type="text" id="inputMapel" placeholder="Contoh: Bahasa Indonesia"></div>
+            <div><label>Kelas</label><input type="text" id="inputKelas" placeholder="Contoh: VI-A"></div>
+          </div>
+          <div class="grup-isian">
+            <div>
+              <label>Fase</label>
+              <select id="inputFase">
+                <option value="" selected>- Pilih di sini -</option>
+                <option value="Fase A">Fase A</option><option value="Fase B">Fase B</option><option value="Fase C">Fase C</option>
+              </select>
+            </div>
+            <div>
+              <label>Semester</label>
+              <select id="inputSemester">
+                <option value="" selected>- Pilih di sini -</option>
+                <option value="Semester I (Ganjil)">I (Satu) / Ganjil</option><option value="Semester II (Genap)">II (Dua) / Genap</option>
+              </select>
+            </div>
+          </div>
+          <label>Elemen</label>
+          <select id="inputElemen">
+            <option value="" selected>- Pilih di sini -</option>
+            <option value="Pemahaman Konsep">Pemahaman Konsep</option><option value="Keterampilan Proses">Keterampilan Proses</option><option value="Sikap">Sikap</option><option value="Lainnya">Lainnya</option>
+          </select>
+          <label>Materi Pokok</label>
+          <input type="text" id="inputMateri" placeholder="Contoh: Peribahasa">
+          
+          <label>Tujuan Pembelajaran (TP)</label>
+          <select id="inputTPDropdown" onchange="cekDropdownTP(this)">
+            <option value="" selected>- Pilih di sini -</option>
+            <option value="Peserta didik mampu memahami konsep dasar materi">Peserta didik mampu memahami konsep dasar materi</option>
+            <option value="Peserta didik mampu menganalisis dan memecahkan masalah">Peserta didik mampu menganalisis dan memecahkan masalah</option>
+            <option value="Peserta didik mampu mengaplikasikan pengetahuan dalam konteks nyata">Peserta didik mampu mengaplikasikan pengetahuan dalam konteks nyata</option>
+            <option value="Peserta didik mampu berkomunikasi dan berkolaborasi efektif">Peserta didik mampu berkomunikasi dan berkolaborasi efektif</option>
+            <option value="Lainnya">Lainnya (Ketik Manual)</option>
+          </select>
+          <textarea id="inputTPManual" rows="2" placeholder="Ketik Tujuan Pembelajaran khusus di sini..." style="display:none; margin-top:10px;"></textarea>
+        </div>
+
+        <div class="blok-plot plot-3">
+          <div class="judul-plot">3. Waktu Pelaksanaan</div>
+          <div class="grup-isian">
+            <div>
+              <label>Hari</label>
+              <select id="inputHari">
+                <option value="" selected>- Pilih di sini -</option>
+                <option value="Senin">Senin</option><option value="Selasa">Selasa</option><option value="Rabu">Rabu</option><option value="Kamis">Kamis</option><option value="Jumat">Jumat</option><option value="Sabtu">Sabtu</option>
+              </select>
+            </div>
+            <div><label>Tanggal</label><input type="date" id="inputTanggal"></div>
+          </div>
+          <div class="grup-isian">
+            <div><label>Jam Ke-</label><input type="text" id="inputJam" placeholder="Misal: 1-2"></div>
+            <div><label>Pertemuan Ke-</label><input type="text" id="inputPertemuan" placeholder="Misal: 3"></div>
+            <div><label>Alokasi Waktu</label><input type="text" id="inputAlokasi" placeholder="Misal: 2x35 mnt"></div>
+          </div>
+        </div>
+
+        <div class="blok-plot plot-4">
+          <div class="judul-plot">4. Komponen Pembelajaran</div>
+          <label>Model Pembelajaran</label>
+          <div class="wadah-checkbox" id="cekModel">
+            <label class="item-checkbox"><input type="checkbox" name="model" value="Problem Based Learning"> Problem Based Learning</label>
+            <label class="item-checkbox"><input type="checkbox" name="model" value="Project Based Learning"> Project Based Learning</label>
+            <label class="item-checkbox"><input type="checkbox" name="model" value="Discovery Learning"> Discovery Learning</label>
+            <label class="item-checkbox"><input type="checkbox" name="model" value="Cooperative Learning"> Cooperative Learning</label>
+            <label class="item-checkbox"><input type="checkbox" name="model" value="Inquiry Learning"> Inquiry Learning</label>
+            <label class="item-checkbox"><input type="checkbox" name="model" value="Direct Instruction"> Direct Instruction</label>
+          </div>
+
+          <label>Metode Pembelajaran</label>
+          <div class="wadah-checkbox" id="cekMetode">
+            <label class="item-checkbox"><input type="checkbox" name="metode" value="Ceramah"> Ceramah</label>
+            <label class="item-checkbox"><input type="checkbox" name="metode" value="Diskusi"> Diskusi</label>
+            <label class="item-checkbox"><input type="checkbox" name="metode" value="Penugasan"> Penugasan</label>
+            <label class="item-checkbox"><input type="checkbox" name="metode" value="Eksperimen"> Eksperimen</label>
+            <label class="item-checkbox"><input type="checkbox" name="metode" value="Tanya Jawab"> Tanya Jawab</label>
+            <label class="item-checkbox"><input type="checkbox" name="metode" value="Demonstrasi"> Demonstrasi</label>
+          </div>
+
+          <label>Media Pembelajaran</label>
+          <div class="wadah-checkbox" id="cekMedia">
+            <label class="item-checkbox"><input type="checkbox" name="media" value="Papan Tulis"> Papan Tulis</label>
+            <label class="item-checkbox"><input type="checkbox" name="media" value="Laptop"> Laptop</label>
+            <label class="item-checkbox"><input type="checkbox" name="media" value="LCD/Proyektor"> LCD/Proyektor</label>
+            <label class="item-checkbox"><input type="checkbox" name="media" value="Modul/Buku"> Modul/Buku</label>
+            <label class="item-checkbox"><input type="checkbox" name="media" value="LKPD"> LKPD</label>
+            <label class="item-checkbox"><input type="checkbox" name="media" value="Video"> Video</label>
+          </div>
+
+          <label>Asesmen / Penilaian</label>
+          <div class="wadah-checkbox" id="cekAsesmen">
+            <label class="item-checkbox"><input type="checkbox" name="asesmen" value="Observasi"> Observasi</label>
+            <label class="item-checkbox"><input type="checkbox" name="asesmen" value="Tes Tertulis"> Tes Tertulis</label>
+            <label class="item-checkbox"><input type="checkbox" name="asesmen" value="Tes Lisan"> Tes Lisan</label>
+            <label class="item-checkbox"><input type="checkbox" name="asesmen" value="Proyek"> Proyek</label>
+            <label class="item-checkbox"><input type="checkbox" name="asesmen" value="Penugasan"> Penugasan</label>
+            <label class="item-checkbox"><input type="checkbox" name="asesmen" value="Portofolio"> Portofolio</label>
+          </div>
+        </div>
+
+        <div class="blok-plot plot-5">
+          <div class="judul-plot">5. Refleksi & Catatan</div>
+          <label>Refleksi Pembelajaran</label>
+          <textarea id="inputRefleksi" rows="3" placeholder="Bagaimana respon atau kendala siswa hari ini..."></textarea>
+          <label>Catatan & Tindak Lanjut</label>
+          <textarea id="inputCatatan" rows="3" placeholder="Langkah perbaikan tindak lanjut..."></textarea>
+        </div>
+
+        <div class="blok-plot plot-6">
+          <div class="judul-plot">6. Kehadiran Siswa</div>
+          
+          <label>S — Sakit</label>
+          <div class="grup-tambah-siswa">
+            <input type="text" id="tempSakit" placeholder="Ketik nama murid, tekan Enter" onkeypress="kunciEnter(event, 'Sakit')">
+            <button class="btn-tambah" onclick="tambahSiswa('Sakit')">+ Tambah</button>
+          </div>
+          <div id="wadahSakit" class="wadah-tag-siswa"></div>
+
+          <label>I — Izin</label>
+          <div class="grup-tambah-siswa">
+            <input type="text" id="tempIzin" placeholder="Ketik nama murid, tekan Enter" onkeypress="kunciEnter(event, 'Izin')">
+            <button class="btn-tambah" onclick="tambahSiswa('Izin')">+ Tambah</button>
+          </div>
+          <div id="wadahIzin" class="wadah-tag-siswa"></div>
+
+          <label>A — Alpa (Tanpa Keterangan)</label>
+          <div class="grup-tambah-siswa">
+            <input type="text" id="tempAlpa" placeholder="Ketik nama murid, tekan Enter" onkeypress="kunciEnter(event, 'Alpa')">
+            <button class="btn-tambah" onclick="tambahSiswa('Alpa')">+ Tambah</button>
+          </div>
+          <div id="wadahAlpa" class="wadah-tag-siswa"></div>
+
+          <label>T — Terlambat</label>
+          <div class="grup-tambah-siswa">
+            <input type="text" id="tempTerlambat" placeholder="Ketik nama murid, tekan Enter" onkeypress="kunciEnter(event, 'Terlambat')">
+            <button class="btn-tambah" onclick="tambahSiswa('Terlambat')">+ Tambah</button>
+          </div>
+          <div id="wadahTerlambat" class="wadah-tag-siswa"></div>
+        </div>
+
+        <button class="tombol-simpan" id="tombolAksi" onclick="simpanData()">+ SIMPAN JURNAL</button>
+      </div>
+
+      <div class="kolom-kanan">
+        
+        <div class="kotak-pencarian">
+          <input type="text" id="inputCari" placeholder="🔍 Cari guru, materi, refleksi..." onkeyup="saringData()">
+          <select id="filterKelas" onchange="saringData()">
+            <option value="">Semua Kelas</option>
+          </select>
+          <select id="filterMapel" onchange="saringData()">
+            <option value="">Semua Mapel</option>
+          </select>
+        </div>
+
+        <div class="wadah-statistik">
+          <div class="kartu-stat" style="background-color: #E2F0CB;"><h2 id="angkaTotal">0</h2><p>TOTAL JURNAL</p></div>
+          <div class="kartu-stat" style="background-color: #FFD1DC;"><h2 id="angkaTampil">0</h2><p>DITAMPILKAN</p></div>
+          <div class="kartu-stat" style="background-color: #D4E2FF;"><h2 id="angkaKelas">0</h2><p>KELAS AKTIF</p></div>
+        </div>
+
+        <div id="wadahKartuJurnal" class="wadah-kartu-jurnal"></div>
+
+      </div>
+    </div>
+
+    <div id="modalJurnal" class="modal-overlay">
+      <div class="modal-content print-area"> 
+        
+        <div class="kop-surat-wadah" id="kopCetakArea">
+          <img id="kopImgLogoKiri" src="" class="kop-logo" style="display:none;">
+          
+          <div class="kop-teks">
+            <h4 id="kopTxtDinas"></h4>
+            <h2 id="kopTxtSekolah"></h2>
+            <h5 id="kopTxtNomenklatur"></h5>
+            <p id="kopTxtAlamat"></p> 
+          </div>
+          
+          <img id="kopImgLogoKanan" src="" class="kop-logo" style="display:none;">
+        </div>
+
+        <div class="modal-header" style="border:none; margin-top:5px;">
+          <h3 style="margin:0; color:#000; text-align: center; width: 100%; font-family: inherit; font-size: 16px;" id="modalMateriJudul">JURNAL MENGAJAR HARIAN</h3>
+          <button class="btn-close" onclick="tutupModal()" style="position: absolute; right: 30px; top: 30px;">&times;</button>
+        </div>
+        
+        <table class="tabel-detail">
+          <tr><td>Mata Pelajaran</td><td id="dtMapel"></td></tr>
+          <tr><td>Kelas / Fase / Smt</td><td id="dtKelas"></td></tr>
+          <tr><td>Elemen</td><td id="dtElemen"></td></tr>
+          <tr><td>Materi Pokok</td><td id="dtMateri"></td></tr>
+          <tr><td>Tujuan Belajar</td><td id="dtTP"></td></tr>
+          <tr><td>Waktu Mengajar</td><td id="dtWaktu"></td></tr>
+          <tr><td>Jam / Pertemuan Ke-</td><td id="dtJamPertemuan"></td></tr>
+          <tr><td>Model & Metode</td><td id="dtModelMetode"></td></tr>
+          <tr><td>Media & Asesmen</td><td id="dtMediaAsesmen"></td></tr>
+          <tr><td>Refleksi Guru</td><td id="dtRefleksi"></td></tr>
+          <tr><td>Tindak Lanjut</td><td id="dtCatatan"></td></tr>
+          <tr>
+            <td>Kehadiran Peserta Didik</td>
+            <td>
+              <div class="grid-absen-preview">
+                <div class="box-absen-preview prev-sakit"><b>Sakit (S):</b><br><span id="dtSakit"></span></div>
+                <div class="box-absen-preview prev-izin"><b>Izin (I):</b><br><span id="dtIzin"></span></div>
+                <div class="box-absen-preview prev-alpa"><b>Tanpa Keterangan (A):</b><br><span id="dtAlpa"></span></div>
+                <div class="box-absen-preview prev-terlambat"><b>Terlambat (T):</b><br><span id="dtTerlambat"></span></div>
+              </div>
+            </td>
+          </tr>
+        </table>
+        
+        <div class="print-footer-ttd">
+          <div class="ttd-box">
+            <span id="ttdKotaTanggal">............., ............................</span><br>
+            Guru Mata Pelajaran,<br><br><br><br><br>
+            <b id="ttdNamaGuru" style="text-decoration: underline;">Nama Guru</b><br>
+            NIP. <span id="ttdNIP">-</span>
+          </div>
+        </div>
+
+        <div class="print-running-footer" id="printRunningFooter"></div>
+
+        <div class="modal-footer-btn">
+          <button class="btn-modal btn-modal-close" onclick="tutupModal()">Close (Tutup)</button>
+          <button class="btn-modal btn-modal-edit" id="btnEditModal">Edit Jurnal</button>
+          <button class="btn-modal btn-modal-print" onclick="window.print()">🖨️ Print (Cetak)</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modalPanduan" class="modal-overlay">
+      <div class="modal-content" style="width: 45%; text-align: left; padding: 35px;">
+        <div class="modal-header" style="border-bottom: 2px solid #FFD1DC; padding-bottom: 15px; display: flex !important;">
+          <h2 style="margin: 0; color: #6A4C73; font-size: 20px;">Selamat Datang!</h2>
+          <button class="btn-close" style="position: relative;" onclick="tutupPanduan()">&times;</button>
+        </div>
+        <p style="font-weight: bold; color: #4A3B52; font-size: 14px; text-align: center; margin-top: 20px;">
+          Jurnal Harian Digital Guru - Panduan Singkat
+        </p>
+        <ul style="line-height: 2; font-size: 13px; color: #4A3B52; padding-left: 20px; margin-bottom: 30px;">
+          <li>Aplikasi ini dapat membantu Anda mencatat jurnal pembelajaran harian secara digital dan terstruktur.</li>
+          <li>Isi form di sebelah kiri untuk membuat isian jurnal baru.</li>
+          <li>Data tersimpan otomatis di browser Anda (offline-first).</li>
+          <li>Gunakan fitur Cari & Filter untuk menemukan jurnal lama.</li>
+          <li>Export ke CSV untuk backup atau analisis lanjutan di Excel.</li>
+          <li>Print jurnal guna melengkapi administrasi.</li>
+          <li>Klik tombol Edit/Hapus pada tampilan untuk mengelola isian.</li>
+          <li>Aplikasi bisa digunakan tanpa internet — tidak perlu akun.</li>
+        </ul>
+        <div style="text-align: center;">
+          <button class="tombol-simpan" style="margin:0; width:auto; padding:12px 30px;" onclick="tutupPanduan()">Mulai Gunakan Aplikasi</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-utama">
+      JURNAL HARIAN GURU — APLIKASI PENCATATAN PEMBELAJARAN DIGITAL<br>
+      Dikembangkan oleh dRAK Creativity &nbsp;·&nbsp; Data tersimpan di browser Anda (offline) &nbsp;·&nbsp; © 2026
+    </div>
+
+    <script>
+      var daftarJurnal = [];
+      var indeksEdit = -1; 
+      var dataAbsen = { Sakit: [], Izin: [], Alpa: [], Terlambat: [] };
+      var indeksModalTerbuka = -1;
+
+      function inisialisasiAplikasi() {
+        var dataBrankas = localStorage.getItem("DataJurnalSaya");
+        if (dataBrankas !== null) daftarJurnal = JSON.parse(dataBrankas);
+        perbaruiFilterOtomatis();
+        tampilkanData();
+      }
+
+      function bukaPanduan() { document.getElementById("modalPanduan").style.display = "block"; }
+      function tutupPanduan() { document.getElementById("modalPanduan").style.display = "none"; }
+
+      function prosesLogo(input, posisi) {
+        if (input.files && input.files[0]) {
+          var reader = new FileReader();
+          reader.onload = function(e) {
+            document.getElementById("inputLogo" + posisi + "Base64").value = e.target.result;
+            document.getElementById("previewLogo" + posisi).src = e.target.result;
+            document.getElementById("previewLogoWadah" + posisi).style.display = "block";
+          };
+          reader.readAsDataURL(input.files[0]);
+        }
+      }
+
+      function hapusLogo(posisi) {
+        document.getElementById("inputFileLogo" + posisi).value = "";
+        document.getElementById("inputLogo" + posisi + "Base64").value = "";
+        document.getElementById("previewLogoWadah" + posisi).style.display = "none";
+      }
+
+      function cekDropdownTP(selectObject) {
+        var value = selectObject.value;
+        var manualInput = document.getElementById("inputTPManual");
+        if (value === "Lainnya") {
+          manualInput.style.display = "block";
+          manualInput.focus();
+        } else {
+          manualInput.style.display = "none";
+          manualInput.value = "";
+        }
+      }
+
+      function perbaruiFilterOtomatis() {
+        var dropKelas = document.getElementById("filterKelas");
+        var dropMapel = document.getElementById("filterMapel");
+        var kelasUnik = []; var mapelUnik = [];
+        
+        daftarJurnal.forEach(function(j) {
+          if(j.kelas && !kelasUnik.includes(j.kelas)) kelasUnik.push(j.kelas);
+          if(j.mapel && !mapelUnik.includes(j.mapel)) mapelUnik.push(j.mapel);
+        });
+
+        document.getElementById("angkaKelas").innerHTML = kelasUnik.length;
+
+        dropKelas.innerHTML = '<option value="">Semua Kelas</option>';
+        kelasUnik.forEach(function(k) { dropKelas.innerHTML += `<option value="${k}">${k}</option>`; });
+        
+        dropMapel.innerHTML = '<option value="">Semua Mapel</option>';
+        mapelUnik.forEach(function(m) { dropMapel.innerHTML += `<option value="${m}">${m}</option>`; });
+      }
+
+      function tambahSiswa(kat) {
+        var inputEl = document.getElementById("temp" + kat);
+        var nama = inputEl.value.trim();
+        if(nama !== "") {
+          dataAbsen[kat].push(nama);
+          inputEl.value = "";
+          renderBadgeSiswa(kat);
+        }
+      }
+      function kunciEnter(e, kat) { if(e.key === "Enter") { e.preventDefault(); tambahSiswa(kat); } }
+      function hapusSiswa(kat, i) { dataAbsen[kat].splice(i, 1); renderBadgeSiswa(kat); }
+      function renderBadgeSiswa(kat) {
+        var wadah = document.getElementById("wadah" + kat);
+        wadah.innerHTML = "";
+        dataAbsen[kat].forEach(function(nama, i) {
+          wadah.innerHTML += `<div class="tag-siswa">${nama} <span class="hapus-tag" onclick="hapusSiswa('${kat}', ${i})">&times;</span></div>`;
+        });
+      }
+      function resetAbsen() { dataAbsen = { Sakit: [], Izin: [], Alpa: [], Terlambat: [] }; ['Sakit','Izin','Alpa','Terlambat'].forEach(renderBadgeSiswa); }
+
+      function getCek(name) {
+        var hasil = [];
+        document.querySelectorAll('input[name="'+name+'"]:checked').forEach(function(el){ hasil.push(el.value); });
+        return hasil.join(", ");
+      }
+      function setCek(name, val) {
+        document.querySelectorAll('input[name="'+name+'"]').forEach(function(el){ el.checked = false; });
+        if(!val) return;
+        var arr = val.split(", ");
+        document.querySelectorAll('input[name="'+name+'"]').forEach(function(el){
+          if(arr.includes(el.value)) el.checked = true;
+        });
+      }
+
+      function simpanData() {
+        var valTP = document.getElementById("inputTPDropdown").value;
+        if (valTP === "Lainnya") { valTP = document.getElementById("inputTPManual").value; }
+
+        var jrn = {
+          kopDinas: document.getElementById("inputKopDinas").value,
+          sekolah: document.getElementById("inputSekolah").value,
+          nomenklatur: document.getElementById("inputNomenklatur").value,
+          kopAlamat: document.getElementById("inputKopAlamat").value,
+          kopKontak: document.getElementById("inputKopKontak").value,
+          logoKiri: document.getElementById("inputLogoKiriBase64").value,
+          logoKanan: document.getElementById("inputLogoKananBase64").value,
+          guru: document.getElementById("inputNamaGuru").value,
+          nip: document.getElementById("inputNIP").value,
+          jenjang: document.getElementById("inputJenjang").value,
+          mapel: document.getElementById("inputMapel").value,
+          kelas: document.getElementById("inputKelas").value,
+          fase: document.getElementById("inputFase").value,
+          semester: document.getElementById("inputSemester").value,
+          elemen: document.getElementById("inputElemen").value,
+          materi: document.getElementById("inputMateri").value,
+          tp: valTP, 
+          hari: document.getElementById("inputHari").value,
+          tanggal: document.getElementById("inputTanggal").value,
+          jam: document.getElementById("inputJam").value,
+          pertemuan: document.getElementById("inputPertemuan").value,
+          alokasi: document.getElementById("inputAlokasi").value,
+          model: getCek("model"), metode: getCek("metode"), media: getCek("media"), asesmen: getCek("asesmen"),
+          refleksi: document.getElementById("inputRefleksi").value, catatan: document.getElementById("inputCatatan").value,
+          sakit: dataAbsen.Sakit.join(", "), izin: dataAbsen.Izin.join(", "), alpa: dataAbsen.Alpa.join(", "), terlambat: dataAbsen.Terlambat.join(", ")
+        };
+
+        if (jrn.tanggal === "" || jrn.materi === "") { alert("Tanggal dan Materi wajib diisi, Bu Guru!"); return; }
+
+        if (indeksEdit === -1) { daftarJurnal.push(jrn); } 
+        else {
+          daftarJurnal[indeksEdit] = jrn;
+          indeksEdit = -1; 
+          document.getElementById("tombolAksi").innerHTML = "+ SIMPAN JURNAL"; 
+          document.getElementById("judulForm").innerHTML = "Buat Jurnal Baru"; 
+        }
+
+        localStorage.setItem("DataJurnalSaya", JSON.stringify(daftarJurnal));
+        
+        document.getElementById("inputMateri").value = "";
+        document.getElementById("inputTPDropdown").value = "";
+        document.getElementById("inputTPManual").value = "";
+        document.getElementById("inputTPManual").style.display = "none";
+        document.getElementById("inputRefleksi").value = "";
+        document.getElementById("inputCatatan").value = "";
+        setCek("model", ""); setCek("metode", ""); setCek("media", ""); setCek("asesmen", "");
+        resetAbsen();
+        
+        perbaruiFilterOtomatis();
+        tampilkanData();
+        document.getElementById("areaFormulir").scrollTo(0, 0); 
+      }
+
+      function tampilkanData() {
+        var wadah = document.getElementById("wadahKartuJurnal");
+        wadah.innerHTML = ""; 
+
+        for (var i = daftarJurnal.length - 1; i >= 0; i--) {
+          var j = daftarJurnal[i]; 
+          
+          var jmlAbsen = 0;
+          if(j.sakit) jmlAbsen += j.sakit.split(",").length;
+          if(j.izin) jmlAbsen += j.izin.split(",").length;
+          if(j.alpa) jmlAbsen += j.alpa.split(",").length;
+          
+          var infoAbsen = jmlAbsen > 0 
+            ? `<span class="badge badge-merah">${jmlAbsen} Tdk Hadir</span>` 
+            : `<span class="badge badge-hijau">Hadir Semua</span>`;
+            
+          var badgeModel = j.model ? `<span class="badge badge-biru">${j.model.split(",")[0]}</span>` : "";
+
+          var htmlKartu = `
+            <div class="kartu-jurnal data-kartu" data-kelas="${j.kelas}" data-mapel="${j.mapel}">
+              <div class="kartu-header">
+                <div>
+                  <h3 class="judul-materi">${j.materi}</h3>
+                  <div class="sub-judul">${j.kelas} • ${j.mapel} • ${j.hari || "-"}, ${j.tanggal || "-"}</div>
+                </div>
+                <div class="aksi-grup">
+                  <button class="btn-ikon ikon-mata" title="Preview Cetak" onclick="bukaModal(${i})"><i class="fa-solid fa-eye"></i></button>
+                  <button class="btn-ikon ikon-edit" title="Edit Jurnal" onclick="editData(${i})"><i class="fa-solid fa-pen"></i></button>
+                  <button class="btn-ikon ikon-hapus" title="Hapus Jurnal" onclick="hapusData(${i})"><i class="fa-solid fa-trash"></i></button>
+                </div>
+              </div>
+              <div class="wadah-badge">
+                <span class="badge badge-abu">${j.fase || "-"}</span> ${infoAbsen} ${badgeModel}
+              </div>
+              
+              <div id="detail-${i}" class="kartu-detail-konten">
+                <div class="teks-refleksi">
+                  <b>Refleksi:</b> ${j.refleksi || "Belum ada catatan refleksi."}<br>
+                  <b>Tindak Lanjut:</b> ${j.catatan || "-"}
+                </div>
+              </div>
+              <button id="btnToggle-${i}" class="btn-toggle-detail" onclick="lipatDetail(${i})">Tutup Detail ˄</button>
+            </div>
+          `;
+          wadah.innerHTML += htmlKartu;
+        }
+        document.getElementById("angkaTotal").innerHTML = daftarJurnal.length;
+        saringData(); 
+      }
+
+      function lipatDetail(indeks) {
+        var detail = document.getElementById("detail-" + indeks);
+        var btn = document.getElementById("btnToggle-" + indeks);
+        if(detail.style.display === "none") {
+          detail.style.display = "block"; btn.innerHTML = "Tutup Detail ˄";
+        } else {
+          detail.style.display = "none"; btn.innerHTML = "Lihat Detail ˅";
+        }
+      }
+
+      function saringData() {
+        var cari = document.getElementById("inputCari").value.toLowerCase();
+        var filterKelas = document.getElementById("filterKelas").value;
+        var filterMapel = document.getElementById("filterMapel").value;
+        var kartuArr = document.getElementsByClassName("data-kartu");
+        var jumlahTampil = 0;
+
+        for (var i = 0; i < kartuArr.length; i++) {
+          var k = kartuArr[i];
+          var cocokCari = k.textContent.toLowerCase().includes(cari);
+          var cocokKelas = filterKelas === "" || k.getAttribute("data-kelas") === filterKelas;
+          var cocokMapel = filterMapel === "" || k.getAttribute("data-mapel") === filterMapel;
+
+          if (cocokCari && cocokKelas && cocokMapel) { k.style.display = ""; jumlahTampil++; } 
+          else { k.style.display = "none"; }
+        }
+        document.getElementById("angkaTampil").innerHTML = jumlahTampil;
+      }
+
+      function bukaModal(i) {
+        indeksModalTerbuka = i;
+        var j = daftarJurnal[i];
+        
+        var imgKiri = document.getElementById("kopImgLogoKiri");
+        if (j.logoKiri && j.logoKiri.trim() !== "") {
+          imgKiri.src = j.logoKiri; imgKiri.style.display = "block";
+        } else { imgKiri.style.display = "none"; }
+
+        var imgKanan = document.getElementById("kopImgLogoKanan");
+        if (j.logoKanan && j.logoKanan.trim() !== "") {
+          imgKanan.src = j.logoKanan; imgKanan.style.display = "block";
+        } else { imgKanan.style.display = "none"; }
+
+        document.getElementById("kopTxtDinas").innerHTML = j.kopDinas || "";
+        document.getElementById("kopTxtSekolah").innerHTML = j.sekolah || "";
+        document.getElementById("kopTxtNomenklatur").innerHTML = j.nomenklatur || "";
+        
+        var barisKontak = j.kopKontak ? "<br>" + j.kopKontak : "";
+        document.getElementById("kopTxtAlamat").innerHTML = (j.kopAlamat || "") + barisKontak;
+        
+        document.getElementById("dtMapel").innerHTML = j.mapel || "-";
+        document.getElementById("dtKelas").innerHTML = `${j.kelas || "-"} / ${j.fase || "-"} / ${j.semester || "-"}`;
+        document.getElementById("dtElemen").innerHTML = j.elemen || "-";
+        document.getElementById("dtMateri").innerHTML = j.materi || "-";
+        document.getElementById("dtTP").innerHTML = j.tp || "-";
+        document.getElementById("dtWaktu").innerHTML = `${j.hari || "-"}, ${formatTanggal(j.tanggal)}`;
+        document.getElementById("dtJamPertemuan").innerHTML = `Jam Ke-${j.jam || "-"} (Pertemuan Ke-${j.pertemuan || "-"}) [Durasi: ${j.alokasi || "-"}]`;
+        document.getElementById("dtModelMetode").innerHTML = `<b>Model:</b> ${j.model || "-"}<br><b>Metode:</b> ${j.metode || "-"}`;
+        document.getElementById("dtMediaAsesmen").innerHTML = `<b>Media:</b> ${j.media || "-"}<br><b>Asesmen:</b> ${j.asesmen || "-"}`;
+        document.getElementById("dtRefleksi").innerHTML = j.refleksi || "-";
+        document.getElementById("dtCatatan").innerHTML = j.catatan || "-";
+        
+        document.getElementById("dtSakit").innerHTML = j.sakit || "-";
+        document.getElementById("dtIzin").innerHTML = j.izin || "-";
+        document.getElementById("dtAlpa").innerHTML = j.alpa || "-";
+        document.getElementById("dtTerlambat").innerHTML = j.terlambat || "-";
+
+        document.getElementById("ttdKotaTanggal").innerHTML = "Metro, " + formatTanggal(j.tanggal);
+        document.getElementById("ttdNamaGuru").innerHTML = j.guru || ".............................";
+        document.getElementById("ttdNIP").innerHTML = j.nip || "-";
+
+        document.getElementById("printRunningFooter").innerHTML = "Jurnal Mengajar Harian - " + (j.mapel || "Mata Pelajaran") + " - " + (j.materi || "Materi Pokok");
+
+        document.getElementById("btnEditModal").onclick = function() { editData(indeksModalTerbuka); tutupModal(); };
+        document.getElementById("modalJurnal").style.display = "block";
+      }
+
+      function tutupModal() { document.getElementById("modalJurnal").style.display = "none"; }
+      
+      function formatTanggal(tgl) {
+        if(!tgl) return "......................";
+        var bln = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+        var b = tgl.split("-"); return b[2] + " " + bln[parseInt(b[1])-1] + " " + b[0];
+      }
+
+      function editData(i) {
+        indeksEdit = i; var j = daftarJurnal[i];
+        document.getElementById("inputKopDinas").value = j.kopDinas || "";
+        document.getElementById("inputSekolah").value = j.sekolah || "";
+        document.getElementById("inputNomenklatur").value = j.nomenklatur || "";
+        document.getElementById("inputKopAlamat").value = j.kopAlamat || "";
+        document.getElementById("inputKopKontak").value = j.kopKontak || "";
+        
+        if(j.logoKiri) {
+          document.getElementById("inputLogoKiriBase64").value = j.logoKiri;
+          document.getElementById("previewLogoKiri").src = j.logoKiri;
+          document.getElementById("previewLogoWadahKiri").style.display = "block";
+        } else {
+          document.getElementById("previewLogoWadahKiri").style.display = "none";
+          document.getElementById("inputFileLogoKiri").value = "";
+        }
+
+        if(j.logoKanan) {
+          document.getElementById("inputLogoKananBase64").value = j.logoKanan;
+          document.getElementById("previewLogoKanan").src = j.logoKanan;
+          document.getElementById("previewLogoWadahKanan").style.display = "block";
+        } else {
+          document.getElementById("previewLogoWadahKanan").style.display = "none";
+          document.getElementById("inputFileLogoKanan").value = "";
+        }
+
+        document.getElementById("inputNamaGuru").value = j.guru || "";
+        document.getElementById("inputNIP").value = j.nip || "";
+        document.getElementById("inputJenjang").value = j.jenjang || "";
+        document.getElementById("inputMapel").value = j.mapel || "";
+        document.getElementById("inputKelas").value = j.kelas || "";
+        document.getElementById("inputFase").value = j.fase || "";
+        document.getElementById("inputSemester").value = j.semester || "";
+        document.getElementById("inputElemen").value = j.elemen || "";
+        document.getElementById("inputMateri").value = j.materi || "";
+        
+        var opsiTPDropdown = ["Peserta didik mampu memahami konsep dasar materi", "Peserta didik mampu menganalisis dan memecahkan masalah", "Peserta didik mampu mengaplikasikan pengetahuan dalam konteks nyata", "Peserta didik mampu berkomunikasi dan berkolaborasi efektif"];
+        
+        if (opsiTPDropdown.includes(j.tp) || j.tp === "") {
+            document.getElementById("inputTPDropdown").value = j.tp || "";
+            document.getElementById("inputTPManual").style.display = "none";
+            document.getElementById("inputTPManual").value = "";
+        } else {
+            document.getElementById("inputTPDropdown").value = "Lainnya";
+            document.getElementById("inputTPManual").style.display = "block";
+            document.getElementById("inputTPManual").value = j.tp;
+        }
+
+        document.getElementById("inputHari").value = j.hari || "";
+        document.getElementById("inputTanggal").value = j.tanggal || "";
+        document.getElementById("inputJam").value = j.jam || "";
+        document.getElementById("inputPertemuan").value = j.pertemuan || "";
+        document.getElementById("inputAlokasi").value = j.alokasi || "";
+        
+        setCek("model", j.model); setCek("metode", j.metode); setCek("media", j.media); setCek("asesmen", j.asesmen);
+        document.getElementById("inputRefleksi").value = j.refleksi || ""; document.getElementById("inputCatatan").value = j.catatan || "";
+        
+        dataAbsen.Sakit = j.sakit ? j.sakit.split(", ") : []; dataAbsen.Izin = j.izin ? j.izin.split(", ") : [];
+        dataAbsen.Alpa = j.alpa ? j.alpa.split(", ") : []; dataAbsen.Terlambat = j.terlambat ? j.terlambat.split(", ") : [];
+        ['Sakit','Izin','Alpa','Terlambat'].forEach(renderBadgeSiswa);
+        
+        document.getElementById("tombolAksi").innerHTML = "PERBARUI JURNAL";
+        document.getElementById("judulForm").innerHTML = "Edit Jurnal";
+        document.getElementById("areaFormulir").scrollTo(0, 0); 
+      }
+
+      function hapusData(i) {
+        if (confirm("Apakah Bu Guru yakin ingin menghapus jurnal ini?")) {
+          daftarJurnal.splice(i, 1);
+          localStorage.setItem("DataJurnalSaya", JSON.stringify(daftarJurnal));
+          perbaruiFilterOtomatis(); tampilkanData();
+        }
+      }
+
+      function unduhCSV() {
+        if (daftarJurnal.length === 0) { alert("Belum ada data."); return; }
+        var teksCSV = "Tanggal,Kelas,Mapel,Materi,Guru,Model,Metode,Media,Sakit,Izin,Alpa,Terlambat\n";
+        daftarJurnal.forEach(function(j){
+          var baris = [j.tanggal, j.kelas, j.mapel, j.materi, j.guru, j.model, j.metode, j.media, j.sakit, j.izin, j.alpa, j.terlambat];
+          teksCSV += baris.join(",") + "\n";
+        });
+        var link = document.createElement("a");
+        link.setAttribute("href", URL.createObjectURL(new Blob([teksCSV], { type: 'text/csv;charset=utf-8;' })));
+        link.setAttribute("download", "Laporan_Jurnal_Digital.csv");
+        document.body.appendChild(link); link.click(); document.body.removeChild(link);
+      }
+    </script>
+  </body>
+</html>
